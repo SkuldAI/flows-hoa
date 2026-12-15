@@ -5,10 +5,10 @@ Higher-Order Actions (HOAs) for [@codeinkit/flows](https://github.com/SkuldAI/fl
 ## Install
 
 ```sh
-npm i @codeinkit/flows@next @skuldai/flows-hoa@next
+npm i @codeinkit/flows @skuldai/flows-hoa
 ```
 
-Core v4 is still in alpha and is published under the `next` tag. Since 0.2.0-alpha.0 the peer dependency range is `@codeinkit/flows` `^4.0.0-alpha.1` (the first core version with `ctx.signal` and `ctx.runId`). This package is alpha too.
+This package is stable. It works with core v4: the peer dependency range is `@codeinkit/flows` `^4.0.0-alpha.1` (the first core version with `ctx.signal` and `ctx.runId`), which also accepts `4.0.0`.
 
 ## Usage
 
