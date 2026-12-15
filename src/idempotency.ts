@@ -1,4 +1,4 @@
-import type { Action } from '@codeinkit/flows';
+import type { Action } from '@skuldai/flows';
 import { defineHoa, innermostAction } from './hoa';
 import { jsonClone, nameOf, now, report } from './internal';
 
@@ -48,7 +48,7 @@ export type IdempotencyErrorCode = 'EIDEMPOTENCY_KEY_REQUIRED' | 'EIDEMPOTENCY_C
 /**
  * Base class of the errors `withIdempotency` throws. Every one carries plain `status`, `code` and
  * `description` fields, so an HTTP layer can answer from them without knowing this package
- * (`@codeinkit/http-trigger` answers `status` with `description` as the body).
+ * (`@skuldai/http-trigger` answers `status` with `description` as the body).
  *
  * `description` is safe to show to a client: it never holds the idempotency key, the scope or a
  * stored result. `message` is for logs and does hold the key and the scope.

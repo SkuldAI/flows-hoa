@@ -1,5 +1,5 @@
-import { Flows, SupportedHooks } from '@codeinkit/flows'
-import type { Action } from '@codeinkit/flows'
+import { Flows, SupportedHooks } from '@skuldai/flows'
+import type { Action } from '@skuldai/flows'
 import {
   defineHoa, getHoaMeta, innermostAction, HOA,
   withRetry, withFallback, withTimeout, withGuard, backoffDelay, ActionTimeoutError,

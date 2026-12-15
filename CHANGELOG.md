@@ -6,6 +6,7 @@ The stable release of the 0.2.0-alpha.x line.
 
 ### Changed
 - The package is renamed from `@codeinkit/flows-hoa` to `@skuldai/flows-hoa`, and the repository moved to https://github.com/SkuldAI/flows-hoa. The old npm name keeps working but will be deprecated: install `@skuldai/flows-hoa` and update your imports. No API or behaviour change. The runtime marker `Symbol.for('codeinkit.flows.hoa')` is unchanged.
+- The peer dependency and the imports moved from `@codeinkit/flows` to `@skuldai/flows` (`^4.0.0`). Install `@skuldai/flows` next to this package and import the core from it.
 
 ## 0.2.0-alpha.1
 

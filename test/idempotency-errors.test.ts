@@ -1,4 +1,4 @@
-import { Flows } from '@codeinkit/flows'
+import { Flows } from '@skuldai/flows'
 import {
   withIdempotency, createMemoryIdempotencyStore, isIdempotencyError,
   IdempotencyError, IdempotencyKeyRequiredError, IdempotencyConflictError, IdempotencyInProgressError,
@@ -12,7 +12,7 @@ const rejection = (p: unknown): Promise<any> =>
   Promise.resolve(p).then(() => { throw new Error('expected a rejection') }, (e: unknown) => e)
 
 /**
- * A minimal fake of how `@codeinkit/http-trigger` maps a thrown error (its `resultFromError`):
+ * A minimal fake of how `@skuldai/http-trigger` maps a thrown error (its `resultFromError`):
  * an error with a numeric `status` answers that status with `response ?? description`,
  * anything else is a 500.
  */

@@ -1,4 +1,4 @@
-import type { Action } from '@codeinkit/flows';
+import type { Action } from '@skuldai/flows';
 import { abortReason, cloner, createAbortController, messageOf, now, onAbort, random, report, sleep } from './internal';
 import type { AbortSignalLike } from './internal';
 
