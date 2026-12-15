@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- The package is renamed from `@codeinkit/flows-hoa` to `@skuldai/flows-hoa`, and the repository moved to https://github.com/SkuldAI/flows-hoa. The old npm name keeps working but will be deprecated: install `@skuldai/flows-hoa` and update your imports. No API or behaviour change. The runtime marker `Symbol.for('codeinkit.flows.hoa')` is unchanged.
+
 ## 0.2.0-alpha.1
 
 The idempotency errors can be answered by an HTTP layer as they are. Additive, no behaviour change in `withIdempotency`.

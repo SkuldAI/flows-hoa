@@ -1,5 +1,5 @@
 {
-  "name": "@codeinkit/flows-hoa",
+  "name": "@skuldai/flows-hoa",
   "version": "0.2.0-alpha.1",
   "description": "Higher-Order Actions (retry, fallback, timeout with cancellation, guard, idempotency, compensation) for @codeinkit/flows v4",
   "main": "./dist/index.js",
@@ -10,8 +10,10 @@
     "test": "jest",
     "prepublishOnly": "npm run build && npm test"
   },
-  "repository": { "type": "git", "url": "git+https://github.com/amitmtrn/flows-hoa.git" },
-  "homepage": "https://github.com/amitmtrn/flows-hoa",
+  "repository": { "type": "git", "url": "git+https://github.com/SkuldAI/flows-hoa.git" },
+  "homepage": "https://github.com/SkuldAI/flows-hoa#readme",
+  "bugs": { "url": "https://github.com/SkuldAI/flows-hoa/issues" },
+  "publishConfig": { "access": "public" },
   "license": "MIT",
   "author": "codinkit dev team <dev@codinkit.com>",
   "peerDependencies": { "@codeinkit/flows": "^4.0.0-alpha.1" },
