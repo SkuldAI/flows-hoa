@@ -1,5 +1,5 @@
-import { Flows, SupportedHooks } from '@codeinkit/flows'
-import type { Action, ActionContext } from '@codeinkit/flows'
+import { Flows, SupportedHooks } from '@skuldai/flows'
+import type { Action, ActionContext } from '@skuldai/flows'
 import { withCompensation, withRetry, getHoaMeta, innermostAction } from '../src/index'
 
 // @types/node 12 does not know AbortController, the runtime does

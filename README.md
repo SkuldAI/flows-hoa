@@ -1,20 +1,20 @@
-# @codeinkit/flows-hoa
+# @skuldai/flows-hoa
 
-Higher-Order Actions (HOAs) for [@codeinkit/flows](https://github.com/CodeInKit/flows) v4. An HOA takes an action and returns a new action with extra behaviour: `withRetry`, `withFallback`, `withTimeout` (with real cancellation), `withGuard`, `withIdempotency` and `withCompensation`. The package has no runtime dependencies. It imports types only from `@codeinkit/flows`.
+Higher-Order Actions (HOAs) for [@skuldai/flows](https://github.com/SkuldAI/flows) v4. An HOA takes an action and returns a new action with extra behaviour: `withRetry`, `withFallback`, `withTimeout` (with real cancellation), `withGuard`, `withIdempotency` and `withCompensation`. The package has no runtime dependencies. It imports types only from `@skuldai/flows`.
 
 ## Install
 
 ```sh
-npm i @codeinkit/flows@next @codeinkit/flows-hoa@next
+npm i @skuldai/flows @skuldai/flows-hoa
 ```
 
-Core v4 is still in alpha and is published under the `next` tag. Since 0.2.0-alpha.0 the peer dependency range is `@codeinkit/flows` `^4.0.0-alpha.1` (the first core version with `ctx.signal` and `ctx.runId`). This package is alpha too.
+This package is stable. It works with core v4: the peer dependency range is `@skuldai/flows` `^4.0.0`.
 
 ## Usage
 
 ```ts
-import { Flows } from '@codeinkit/flows';
-import { withRetry, withTimeout, withFallback, withGuard } from '@codeinkit/flows-hoa';
+import { Flows } from '@skuldai/flows';
+import { withRetry, withTimeout, withFallback, withGuard } from '@skuldai/flows-hoa';
 
 const chargeCard = async (data, unsafe) => ({ ...data, charged: await unsafe.payments.charge(data.amount) });
 const queuePayment = (data) => ({ ...data, queued: true });
@@ -65,7 +65,7 @@ Runs `action` when `predicate(data)` is true. Otherwise it runs `otherwise`, or 
 
 ## Cancellation
 
-Core `4.0.0-alpha.1` accepts a signal in `execute` and gives it to every action as `ctx.signal`. `withTimeout` and `withRetry` build on it.
+Core v4 (`@skuldai/flows` `4.0.0`) accepts a signal in `execute` and gives it to every action as `ctx.signal`. `withTimeout` and `withRetry` build on it.
 
 ```ts
 const loadUser = async (data, unsafe, ctx) => {
@@ -107,7 +107,7 @@ Signals are typed structurally (`{ aborted, reason? }`, exported as `AbortSignal
 Dedupes repeat runs that carry the same Idempotency-Key, so a client can safely send a request again.
 
 ```ts
-import { withIdempotency, withRetry, createMemoryIdempotencyStore } from '@codeinkit/flows-hoa';
+import { withIdempotency, withRetry, createMemoryIdempotencyStore } from '@skuldai/flows-hoa';
 
 const flows = new Flows({ ports: { payments, idempotency: createMemoryIdempotencyStore() } });
 flows.register('checkout', [
@@ -155,12 +155,12 @@ All three errors extend `IdempotencyError` (which extends `Error`) and carry pla
 | `scope` | The scope of the `withIdempotency` that threw. |
 | `key` | The idempotency key (`IdempotencyConflictError` and `IdempotencyInProgressError` only). |
 
-**In `@codeinkit/http-trigger`**: a thrown error with a `status` is answered with that status and the body `err.response ?? err.description ?? 'Internal server error'`. So a flow that lets these errors through answers 400 / 422 / 409 with the `description` as the body, with no mapping of your own. This package does not depend on http-trigger, the fields are plain properties any HTTP layer can read.
+**In `@skuldai/http-trigger`**: a thrown error with a `status` is answered with that status and the body `err.response ?? err.description ?? 'Internal server error'`. So a flow that lets these errors through answers 400 / 422 / 409 with the `description` as the body, with no mapping of your own. This package does not depend on http-trigger, the fields are plain properties any HTTP layer can read.
 
 To tell them apart from other errors use `instanceof IdempotencyError` or the `isIdempotencyError(e)` type guard:
 
 ```ts
-import { isIdempotencyError } from '@codeinkit/flows-hoa';
+import { isIdempotencyError } from '@skuldai/flows-hoa';
 
 try {
   await flows.execute('checkout', input);
@@ -252,7 +252,7 @@ In this sketch a record that passed its `expiresAt` but was not yet removed by t
 A saga-style sequence. An HOA cannot see the later steps of a flow, so `withCompensation` wraps the steps that belong together and gives each one an optional `undo`.
 
 ```ts
-import { withCompensation } from '@codeinkit/flows-hoa';
+import { withCompensation } from '@skuldai/flows-hoa';
 
 const reserveStock = async (data, unsafe) => ({ ...data, reservationId: await unsafe.stock.reserve(data.items) });
 const releaseStock = async (data, unsafe) => { await unsafe.stock.release(data.reservationId); return {}; };
@@ -320,7 +320,7 @@ interface AttemptEvent {
 `defineHoa(fn, { wrapper, inner, roles?, options? })` names the function (`wrapper(innerName, ...)`) and attaches metadata.
 
 ```ts
-import { defineHoa, type HigherOrderAction } from '@codeinkit/flows-hoa';
+import { defineHoa, type HigherOrderAction } from '@skuldai/flows-hoa';
 
 const withLog: HigherOrderAction<{ label: string }> = (action, opts) =>
   defineHoa(

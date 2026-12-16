@@ -1,4 +1,4 @@
-import type { Action } from '@codeinkit/flows';
+import type { Action } from '@skuldai/flows';
 import { defineHoa } from './hoa';
 import { abortReason, cloner, messageOf, nameOf, now, report } from './internal';
 

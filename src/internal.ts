@@ -1,4 +1,4 @@
-import type { ActionContext, AttemptEvent, FlowsAbortSignal } from '@codeinkit/flows';
+import type { ActionContext, AttemptEvent, FlowsAbortSignal } from '@skuldai/flows';
 
 /* ---------- helpers shared by the HOAs (not exported from the package) ---------- */
 

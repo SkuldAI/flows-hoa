@@ -1,5 +1,5 @@
-import { Flows, SupportedHooks } from '@codeinkit/flows'
-import type { Action, ActionContext } from '@codeinkit/flows'
+import { Flows, SupportedHooks } from '@skuldai/flows'
+import type { Action, ActionContext } from '@skuldai/flows'
 import { withRetry, withTimeout, ActionTimeoutError } from '../src/index'
 
 const makeCtx = (signal?: any): ActionContext & { events: any[] } => {
